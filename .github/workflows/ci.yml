@@ -3,10 +3,12 @@
 #
 # The jobs, each the command that a developer runs by hand:
 #
-#   - `test`: `zig build test`, on three kinds of GitHub-hosted runner: macOS on Apple silicon,
-#     Linux on x86-64 and Linux on arm64. It runs the unit tests in Debug and in ReleaseSafe, and
-#     each other check of the local gate. The tests run in both modes because the faults of the
-#     context switch showed only in an optimized build (rotor's decision 34, "Upkeep").
+#   - `test`: `zig build test`, on two kinds of GitHub-hosted runner: Linux on x86-64 and Linux on
+#     arm64. No job runs on macOS since 2026-12-23, because GitHub rarely has a free macOS runner. A
+#     person runs `zig build test` on a Mac by hand. It runs the unit tests in Debug and in
+#     ReleaseSafe, and each other check of the local gate. The tests run in both modes because the
+#     faults of the context switch showed only in an optimized build (rotor's decision 34,
+#     "Upkeep").
 #   - `linux-gate`: `zig build test-linux && bash tools/linux_test.sh PLATFORM`, the Linux gate, on
 #     the runner of each Linux platform with its own processor. It runs each test of the package
 #     with io_uring and with epoll in Docker, and the halt check with both (rotor's decision 34,
@@ -17,9 +19,9 @@
 #   - `commits`: the commit linter over the commits that a push added to main. It runs on a push
 #     only.
 #
-# The labels are rotor's. `macos-latest` is the macOS runner on Apple silicon. `ubuntu-26.04` and
-# `ubuntu-26.04-arm` are the labels of rotor's jobs that hold no baseline, and `test` holds none.
-# `ubuntu-24.04` is the label of rotor's cost probes, so `probe` runs there.
+# The labels are rotor's. `ubuntu-26.04` and `ubuntu-26.04-arm` are the labels of rotor's jobs that
+# hold no baseline, and `test` holds none. `ubuntu-24.04` is the label of rotor's cost probes, so
+# `probe` runs there.
 #
 # No number from this workflow is a number of a quiet machine. The job `probe` prints what its
 # runner is, because a result names its machine (rotor's decision 34, "The fiber switch has no
@@ -46,7 +48,6 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { name: macOS arm64, runner: macos-latest }
           - { name: Linux x86-64, runner: ubuntu-26.04 }
           - { name: Linux arm64, runner: ubuntu-26.04-arm }
     runs-on: ${{ matrix.runner }}

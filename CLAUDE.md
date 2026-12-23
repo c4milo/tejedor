@@ -480,8 +480,9 @@ Ask Camilo before you do one of these:
 - Dependency: the first build fetches rotor at the pinned tag.
 - Continuous integration: `.github/workflows/ci.yml` runs on each push to `main`, and when a
   person starts it by hand. tejedor takes no pull requests, so no job runs for one.
-  - The job `test` runs `zig build test` on three kinds of GitHub-hosted runner: macOS on Apple
-    silicon, Linux on x86-64 and Linux on arm64.
+  - The job `test` runs `zig build test` on two kinds of GitHub-hosted runner: Linux on x86-64
+    and Linux on arm64. Camilo took the macOS runner out on 2026-12-23, because GitHub rarely has
+    one free. Run `zig build test` on a Mac before you land a change to the switch or the fibers.
   - The job `probe` runs only on a start by hand, on Linux on x86-64. It runs
     `zig build bench-switch -- --machine github`, the probe of the context switch, and it prints
     what its runner is. It ran on 2026-11-13 at `ded6989` (record 5), and three times on 2026-11-14
